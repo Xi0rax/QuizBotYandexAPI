@@ -1,0 +1,29 @@
+CREATE TABLE `quiz_state` (
+    user_id Uint64, 
+    question_index Uint64,
+    score Uint64,
+    PRIMARY KEY (`user_id`)
+);
+
+CREATE TABLE `quiz_question` (
+    question_id Uint64,
+    question Utf8,
+    options Utf8,
+    correct_option Uint64,
+    PRIMARY KEY (`question_id`)
+);
+
+UPSERT INTO quiz_question (question_id, question, options, correct_option)
+VALUES
+    (1, 'Что такое Python?', 'Язык программирования,Тип данных,Музыкальный инструмент,Змея на английском', 0),
+    (2, 'Какой тип данных используется для хранения целых чисел?', 'int,float,str,natural', 0),
+    (3, 'Как вывести текст в консоль в Python?', 'print(),echo(),console.log(),write()', 0),
+    (4, 'Как обозначается комментарий в Python?', '//,#,<!-- -->,/* */', 1),
+    (5, 'Какой тип данных является изменяемым?', 'tuple,str,list,int', 2),
+    (6, 'Как получить длину списка?', 'size(),count(),len(),length()', 2),
+    (7, 'Какое ключевое слово используется для определения функции?', 'func,define,def,function', 2),
+    (8, 'Какой оператор используется для сравнения на равенство?', '=,==,!=,<>', 1),
+    (9, 'Какой цикл используется, когда известно количество итераций?', 'while,loop,repeat,for', 3),
+    (10, 'Как импортировать модуль math?', 'include math,import math,using math,require math', 1);
+
+COMMIT;
